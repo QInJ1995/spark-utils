@@ -38,9 +38,10 @@
     "dist"
   ],
   "scripts": {
-    "typecheck": "tsc -b && tsc -p tsconfig.test.json && tsc -p tsconfig.test.dom.json && tsc -p tsconfig.sm-vendor.json",
+    "typecheck": "tsc -b && node scripts/resolve-declarations.mjs && tsc -p tsconfig.test.json && tsc -p tsconfig.test.dom.json && tsc -p tsconfig.sm-vendor.json",
     "build": "npm run typecheck && rollup -c && rollup -c rollup.umd.config.mjs",
     "test": "vitest run",
+    "test:types": "npm run typecheck && node --test test/types/declarations.test.mjs",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
